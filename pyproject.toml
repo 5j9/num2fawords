@@ -8,6 +8,7 @@ version = "2.0.dev0"
 description = "A library to convert numbers (ints, floats, and other standard numerical types) into Persian words."
 readme = "README.md"
 license = "GPL-3.0-only"
+license-files = ["LICENCE"]
 authors = [
     { name = "5j9", email = "5j9@users.noreply.github.com" },
 ]
