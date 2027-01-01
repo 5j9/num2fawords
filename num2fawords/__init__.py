@@ -317,12 +317,15 @@ def _natural_words(str_num: str) -> str:
 
 
 def ordinal_words(
-    number: int | str,
+    number: float | str | Decimal | Fraction,
     positive: str = '',
     negative: str = 'منفی ',
 ) -> str:
     """Return the number converted to ordinal words form."""
-    w = words(int(number), positive, negative)
+    integer = int(number)
+    if not isinstance(number, str) and integer != number:
+        raise ValueError('ordinal_words requires an integer value', number)
+    w = words(integer, positive, negative)
     if w[-2:] == 'سه':
         return w[:-2] + 'سوم'
     if w.endswith('سی'):

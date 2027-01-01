@@ -364,3 +364,14 @@ def test_input_without_digits(number: str) -> None:
 )
 def test_ordinal_thirty(number: int, expected: str) -> None:
     assert ordinal_words(number) == expected
+
+
+@mark.parametrize('number', [1.9, -0.5, Decimal('2.5'), Fraction(1, 2), '1.9'])
+def test_ordinal_rejects_non_integers(number: float | str) -> None:
+    with raises(ValueError):
+        ordinal_words(number)
+
+
+@mark.parametrize('number', [3.0, Decimal('3.00'), Fraction(3, 1)])
+def test_ordinal_accepts_integral_values(number: float) -> None:
+    assert ordinal_words(number) == 'سوم'
