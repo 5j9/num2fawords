@@ -1,5 +1,6 @@
 """Provide functions to convert a number to Persian words."""
 
+__version__ = '2.0.dev0'
 from decimal import Decimal
 from fractions import Fraction
 from functools import singledispatch as _singledispatch
