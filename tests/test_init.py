@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from decimal import Decimal
 from fractions import Fraction
 from math import pi
@@ -306,7 +307,7 @@ def test_scientific_fraction_separator(number: str | Fraction) -> None:
 
 
 def test_change_defaults() -> None:
-    change_defaults('مثبت ', 'منهای ')
+    change_defaults(positive='مثبت ', negative='منهای ')
     assert words('-۹') == 'منهای نه'
     assert words('+۹') == 'مثبت نه'
 
@@ -320,7 +321,14 @@ def test_change_defaults() -> None:
     assert words('1e2') == 'مثبت یک در ده به نمای مثبت دو'
 
     # Restore defaults.
-    change_defaults('', 'منفی ', ' و ', ' ', True, ' در ده به توان ')
+    change_defaults(
+        positive='',
+        negative='منفی ',
+        decimal_separator=' و ',
+        fraction_separator=' ',
+        ordinal_denominator=True,
+        scientific_separator=' در ده به توان ',
+    )
 
     assert words(1.1) == 'یک و یک دهم'
     assert words('1/2') == 'یک دوم'
@@ -406,3 +414,10 @@ def test_persian_zero(number: str, expected: str) -> None:
 )
 def test_negative_denominator(number: str, expected: str) -> None:
     assert words(number) == expected
+
+
+@mark.parametrize('func', [words, ordinal_words, change_defaults])
+def test_options_are_keyword_only(func: Callable) -> None:
+    args = ('+',) if func is change_defaults else (1, '+')
+    with raises(TypeError):
+        func(*args)

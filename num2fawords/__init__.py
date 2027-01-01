@@ -105,6 +105,7 @@ def _three_digit_words(number: int) -> str:
 @_singledispatch
 def words(
     number: float | str | Decimal | Fraction,
+    *,
     positive: str = '',
     negative: str = 'منفی ',
     decimal_separator: str = ' و ',
@@ -126,6 +127,7 @@ def words(
 @words.register(Decimal)
 def _(
     number: str | Decimal,
+    *,
     positive: str = '',
     negative: str = 'منفی ',
     decimal_separator: str = ' و ',
@@ -182,6 +184,7 @@ def _(
 @words.register(Fraction)
 def _(
     number: Fraction,
+    *,
     positive: str = '',
     negative: str = 'منفی ',
     decimal_separator: str = ' و ',
@@ -215,6 +218,7 @@ def _(
 @words.register(int)
 def _(
     number: int,
+    *,
     positive: str = '',
     negative: str = 'منفی ',
     decimal_separator: str = ' و ',
@@ -234,6 +238,7 @@ def _(
 @words.register(float)
 def _(
     number: float,
+    *,
     positive: str = '',
     negative: str = 'منفی ',
     decimal_separator: str = ' و ',
@@ -275,7 +280,7 @@ def _exp_words(
         return (
             _point_words(base, decimal_separator=decimal_separator)
             + scientific_separator
-            + words(int(exponent), positive, negative)
+            + words(int(exponent), positive=positive, negative=negative)
         )
     return _point_words(base, decimal_separator=decimal_separator)
 
@@ -327,6 +332,7 @@ def _natural_words(str_num: str) -> str:
 
 def ordinal_words(
     number: float | str | Decimal | Fraction,
+    *,
     positive: str = '',
     negative: str = 'منفی ',
 ) -> str:
@@ -334,7 +340,7 @@ def ordinal_words(
     integer = int(number)
     if not isinstance(number, str) and integer != number:
         raise ValueError('ordinal_words requires an integer value', number)
-    w = words(integer, positive, negative)
+    w = words(integer, positive=positive, negative=negative)
     if w[-2:] == 'سه':
         return w[:-2] + 'سوم'
     if w.endswith('سی'):
@@ -343,6 +349,7 @@ def ordinal_words(
 
 
 def change_defaults(
+    *,
     positive: str = '',
     negative: str = 'منفی ',
     decimal_separator: str = ' و ',
@@ -351,15 +358,18 @@ def change_defaults(
     scientific_separator: str = ' در ده به توان ',
 ) -> None:
     """The default values for words and ordinal_words functions."""
-    defaults = (
-        positive,
-        negative,
-        decimal_separator,
-        fraction_separator,
-        ordinal_denominator,
-        scientific_separator,
-    )
-    change_defaults.__defaults__ = defaults
+    defaults = {
+        'positive': positive,
+        'negative': negative,
+        'decimal_separator': decimal_separator,
+        'fraction_separator': fraction_separator,
+        'ordinal_denominator': ordinal_denominator,
+        'scientific_separator': scientific_separator,
+    }
+    change_defaults.__kwdefaults__ = defaults
     for func in words.registry.values():
-        func.__defaults__ = defaults
-    ordinal_words.__defaults__ = (positive, negative)
+        func.__kwdefaults__ = defaults.copy()
+    ordinal_words.__kwdefaults__ = {
+        'positive': positive,
+        'negative': negative,
+    }
