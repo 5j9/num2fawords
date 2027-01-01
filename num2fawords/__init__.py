@@ -2,15 +2,8 @@
 
 from decimal import Decimal
 from fractions import Fraction
-try:
-    from functools import singledispatch as _singledispatch
-except ImportError:  # pragma: no cover
-    # sys.version_info < (3, 4)
-    # noinspection PyUnresolvedReferences
-    from singledispatch import singledispatch as _singledispatch
+from functools import singledispatch as _singledispatch
 from itertools import chain as _chain
-from typing import Union as _Union
-
 
 ONES = [
     '',
@@ -80,10 +73,11 @@ CLASSES = [
 ]
 
 DECIMAL_PLACES = ['', ' دهم', ' صدم']
-DECIMAL_PLACES.extend(_chain.from_iterable(
-    (i, ' ده' + i, ' صد' + i)
-    for i in (i + 'م' for i in CLASSES[1:])
-))
+DECIMAL_PLACES.extend(
+    _chain.from_iterable(
+        (i, ' ده' + i, ' صد' + i) for i in (i + 'م' for i in CLASSES[1:])
+    )
+)
 
 _NORMALIZATION_TABLE = str.maketrans('E٫', 'e.', '_٬,+')
 
@@ -107,7 +101,7 @@ def _three_digit_words(number: int) -> str:
 # noinspection PyUnusedLocal
 @_singledispatch
 def words(
-    number: _Union[int, float, str, Decimal, Fraction],
+    number: float | str | Decimal | Fraction,
     positive: str = '',
     negative: str = 'منفی ',
     decimal_separator: str = ' و ',
@@ -128,7 +122,7 @@ def words(
 @words.register(str)
 @words.register(Decimal)
 def _(
-    number: str,
+    number: str | Decimal,
     positive: str = '',
     negative: str = 'منفی ',
     decimal_separator: str = ' و ',
@@ -166,7 +160,11 @@ def _(
             + _natural_words(denominator)
         )
     return sign + _exp_words(
-        numerator, positive, negative, decimal_separator, scientific_separator,
+        numerator,
+        positive,
+        negative,
+        decimal_separator,
+        scientific_separator,
     )
 
 
@@ -246,7 +244,11 @@ def _(
             scientific_separator,
         )
     return positive + _exp_words(
-        str_num, positive, negative, decimal_separator, scientific_separator,
+        str_num,
+        positive,
+        negative,
+        decimal_separator,
+        scientific_separator,
     )
 
 
@@ -305,12 +307,13 @@ def _natural_words(str_num: str) -> str:
     group = groups
     natural_words = ''
     while group > 0:
-        three_digit = str_num[group * 3 - 3:group * 3]
+        three_digit = str_num[group * 3 - 3 : group * 3]
         word3 = _three_digit_words(int(three_digit))
         if word3 and group != groups:
             if natural_words:
-                natural_words = word3 + CLASSES[groups - group] + \
-                                ' و ' + natural_words
+                natural_words = (
+                    word3 + CLASSES[groups - group] + ' و ' + natural_words
+                )
             else:
                 natural_words = word3 + CLASSES[groups - group]
         else:
@@ -321,7 +324,7 @@ def _natural_words(str_num: str) -> str:
 
 
 def ordinal_words(
-    number: _Union[int, str],
+    number: int | str,
     positive: str = '',
     negative: str = 'منفی ',
 ) -> str:
@@ -339,11 +342,15 @@ def change_defaults(
     fraction_separator: str = ' ',
     ordinal_denominator: bool = True,
     scientific_separator: str = ' در ده به توان ',
-):
+) -> None:
     """The the default values for words and ordinal_words functions."""
     defaults = (
-        positive, negative, decimal_separator, fraction_separator,
-        ordinal_denominator, scientific_separator,
+        positive,
+        negative,
+        decimal_separator,
+        fraction_separator,
+        ordinal_denominator,
+        scientific_separator,
     )
     change_defaults.__defaults__ = defaults
     for func in words.registry.values():

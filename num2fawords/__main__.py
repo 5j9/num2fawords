@@ -2,16 +2,17 @@
 
 from argparse import ArgumentParser
 
-from num2fawords import words, ordinal_words
-
+from num2fawords import ordinal_words, words
 
 parser = ArgumentParser()
 parser.add_argument(
     'number', help='the number that is going to be converted to words'
 )
 parser.add_argument(
-    '--ordinal', '-o',
-    help='convert to ordinal from', action='store_true',
+    '--ordinal',
+    '-o',
+    help='convert to ordinal from',
+    action='store_true',
 )
 args = parser.parse_args()
 if args.ordinal:

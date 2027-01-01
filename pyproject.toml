@@ -1,0 +1,76 @@
+[build-system]
+requires = ["uv_build>=0.14.0"]
+build-backend = 'uv_build'
+
+[project]
+name = "num2fawords"
+version = "2.0.dev0"
+description = "A library to convert numbers (ints, floats, and other standard numerical types) into Persian words."
+readme = "README.md"
+license = "GPL-3.0-only"
+authors = [
+    { name = "5j9", email = "5j9@users.noreply.github.com" },
+]
+keywords = ["convert", "number", "words", "farsi", "persian"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: English",
+    "Natural Language :: Persian",
+    "Topic :: Text Processing :: General",
+]
+requires-python = ">=3.11"
+
+[project.urls]
+github = "https://github.com/5j9/num2fawords"
+
+[tool.uv.build-backend]
+module-root = ''
+module-name = "num2fawords"
+
+
+[tool.ruff]
+line-length = 79
+format.quote-style = 'single'
+
+[tool.ruff.lint]
+isort.combine-as-imports = true
+
+ignore = [
+    'B008', # function-call-in-default-argument
+    'B023', # function-uses-loop-variable
+    'BLE001', # blind-except
+    'DTZ', # flake8-datetimez
+    'E721', # Do not compare types, use `isinstance()`
+    'PLE2502', # bidirectional-unicode
+    'PLW1510', # subprocess-run-without-check
+    'RUF001', # ambiguous-unicode-character-string
+    'RUF002', # ambiguous-unicode-character-docstring
+    'RUF003', # ambiguous-unicode-character-comment
+    'RUF012', # mutable-class-default
+    'RUF059', # Unpacked variable never used
+    'SIM102', # collapsible-if
+    'SIM103', # Return the condition directly
+    'SIM115', # Use a context manager for opening files
+    "ANN401", # any-type
+]
+extend-select = ["ANN"]
+
+[tool.pytest]
+addopts = ["--quiet", "--tb=short", "--report-chars=N"]
+truncation_limit_lines = 0
+truncation_limit_chars = 0
+
+[tool.pyrefly]
+infer-with-first-use = false
+min-severity = "info"
+[tool.pyrefly.errors]
+incompatible-comparison = "warn"
+unused-type-ignore = "warn"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.0.0",
+]
