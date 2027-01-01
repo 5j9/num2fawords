@@ -357,7 +357,10 @@ def change_defaults(
     ordinal_denominator: bool = True,
     scientific_separator: str = ' در ده به توان ',
 ) -> None:
-    """The default values for words and ordinal_words functions."""
+    """Change the default options of words and ordinal_words.
+
+    Options that are not passed keep their current values.
+    """
     defaults = {
         'positive': positive,
         'negative': negative,
