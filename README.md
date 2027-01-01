@@ -1,5 +1,5 @@
-[![Build Status](https://github.com/5j9/num2fawords/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/5j9/num2fawords/actions/workflows/tests.yml)
-[![Coverage Status](https://codecov.io/github/5j9/num2fawords/coverage.svg?branch=master)](https://codecov.io/github/5j9/num2fawords)
+[![Build Status](https://github.com/5j9/num2fawords/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/5j9/num2fawords/actions/workflows/tests.yml)
+[![Coverage Status](https://codecov.io/github/5j9/num2fawords/coverage.svg?branch=main)](https://codecov.io/github/5j9/num2fawords)
 
 # num2fawords
 
@@ -8,7 +8,6 @@
 ## Installation
 
 - Python 3.11+ is required.
-- `pip install 'setuptools>=36.2.1'`
 - `pip install num2fawords`
 
 ## Usage
