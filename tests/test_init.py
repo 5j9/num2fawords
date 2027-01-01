@@ -375,3 +375,34 @@ def test_ordinal_rejects_non_integers(number: float | str) -> None:
 @mark.parametrize('number', [3.0, Decimal('3.00'), Fraction(3, 1)])
 def test_ordinal_accepts_integral_values(number: float) -> None:
     assert ordinal_words(number) == 'سوم'
+
+
+@mark.parametrize('number', ['1/', '-1/'])
+def test_missing_denominator(number: str) -> None:
+    with raises(ValueError):
+        words(number)
+
+
+@mark.parametrize('number', ['1/0', '۱/۰', '1/00'])
+def test_zero_denominator(number: str) -> None:
+    assert words(number) == 'یک صفرم'
+
+
+@mark.parametrize(
+    ('number', 'expected'),
+    [('۰', 'صفر'), ('۱٫۰۰', 'یک'), ('۰/۲', 'صفر دوم')],
+)
+def test_persian_zero(number: str, expected: str) -> None:
+    assert words(number) == expected
+
+
+@mark.parametrize(
+    ('number', 'expected'),
+    [
+        ('1/-2', 'منفی یک دوم'),
+        ('-1/-2', 'یک دوم'),
+        ('۱/-۲', 'منفی یک دوم'),
+    ],
+)
+def test_negative_denominator(number: str, expected: str) -> None:
+    assert words(number) == expected

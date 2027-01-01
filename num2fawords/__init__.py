@@ -80,7 +80,9 @@ DECIMAL_PLACES.extend(
     )
 )
 
-_NORMALIZATION_TABLE = str.maketrans('E٫', 'e.', '_٬,+')
+_NORMALIZATION_TABLE = str.maketrans(
+    'E٫۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', 'e.01234567890123456789', '_٬,+'
+)
 
 
 def _three_digit_words(number: int) -> str:
@@ -144,9 +146,16 @@ def _(
     else:
         sign = positive
 
-    numerator, e, denominator = number.partition('/')
+    numerator, slash, denominator = number.partition('/')
 
-    if denominator:
+    if slash:
+        if not denominator:
+            raise ValueError('missing denominator')
+        if denominator.startswith('-'):
+            denominator = denominator[1:]
+            sign = positive if c0 == '-' else negative
+        # drop extra leading zeros
+        denominator = str(int(denominator))
         if ordinal_denominator:
             return (
                 sign
