@@ -4,7 +4,7 @@ build-backend = 'uv_build'
 
 [project]
 name = "num2fawords"
-version = "2.0.dev0"
+version = "2.0"
 description = "A library to convert numbers (ints, floats, and other standard numerical types) into Persian words."
 readme = "README.md"
 license = "GPL-3.0-only"
