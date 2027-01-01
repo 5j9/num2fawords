@@ -330,3 +330,37 @@ def test_change_defaults() -> None:
 def test_value_errors() -> None:
     with raises(ValueError):
         words(1234567890123456789012345678901234567)
+
+
+@mark.parametrize(
+    ('number', 'expected'),
+    [
+        ('1.00', 'یک'),
+        (Decimal('3.00'), 'سه'),
+        (Decimal('-3.00'), 'منفی سه'),
+        ('0.00', 'صفر'),
+        ('000', 'صفر'),
+        ('.5', 'پنج دهم'),
+    ],
+)
+def test_zero_padding(number: str | Decimal, expected: str) -> None:
+    assert words(number) == expected
+
+
+@mark.parametrize('number', ['', '.', '-'])
+def test_input_without_digits(number: str) -> None:
+    with raises(ValueError):
+        words(number)
+
+
+@mark.parametrize(
+    ('number', 'expected'),
+    [
+        (30, 'سی\u200cام'),
+        (130, 'یکصد و سی\u200cام'),
+        (-30, 'منفی سی\u200cام'),
+        (33, 'سی و سوم'),
+    ],
+)
+def test_ordinal_thirty(number: int, expected: str) -> None:
+    assert ordinal_words(number) == expected

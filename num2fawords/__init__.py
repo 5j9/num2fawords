@@ -135,7 +135,7 @@ def _(
     number = str(number).strip().translate(_NORMALIZATION_TABLE)
 
     # sign
-    c0 = number[0]
+    c0 = number[:1]
     if c0 == '-':
         sign = negative
         number = number[1:]
@@ -271,25 +271,17 @@ def _exp_words(
     return _point_words(base, decimal_separator=decimal_separator)
 
 
-def _point_words(
-    number: str,
-    decimal_separator: str,
-) -> str:
-    before_p, p, after_p = number.partition('.')
-    if after_p:
-        if before_p == '0':
-            if after_p == '0':
-                return 'صفر'
-            return _natural_words(after_p) + DECIMAL_PLACES[len(after_p)]
-        if after_p != '0':
-            return (
-                _natural_words(before_p)
-                + decimal_separator
-                + _natural_words(after_p)
-                + DECIMAL_PLACES[len(after_p)]
-            )
-        return _natural_words(before_p)
-    return _natural_words(before_p)
+def _point_words(number: str, decimal_separator: str) -> str:
+    before_p, _, after_p = number.partition('.')
+    if not (before_p or after_p):
+        raise ValueError('no digits in input')
+    integer = before_p.lstrip('0') or '0'
+    if not after_p.strip('0'):
+        return _natural_words(integer)
+    fraction = _natural_words(after_p) + DECIMAL_PLACES[len(after_p)]
+    if integer == '0':
+        return fraction
+    return _natural_words(integer) + decimal_separator + fraction
 
 
 def _natural_words(str_num: str) -> str:
@@ -333,6 +325,8 @@ def ordinal_words(
     w = words(int(number), positive, negative)
     if w[-2:] == 'سه':
         return w[:-2] + 'سوم'
+    if w.endswith('سی'):
+        return w + '\u200cام'
     return w + 'م'
 
 
@@ -344,7 +338,7 @@ def change_defaults(
     ordinal_denominator: bool = True,
     scientific_separator: str = ' در ده به توان ',
 ) -> None:
-    """The the default values for words and ordinal_words functions."""
+    """The default values for words and ordinal_words functions."""
     defaults = (
         positive,
         negative,
