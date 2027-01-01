@@ -1,8 +1,8 @@
 """Provide functions to convert a number to Persian words."""
 
 __version__ = '2.0.dev0'
-from decimal import Decimal
-from fractions import Fraction
+from decimal import Decimal as _Decimal
+from fractions import Fraction as _Fraction
 from functools import singledispatch as _singledispatch
 from itertools import chain as _chain
 
@@ -101,10 +101,9 @@ def _three_digit_words(number: int) -> str:
     return w + ONES[o]
 
 
-# noinspection PyUnusedLocal
 @_singledispatch
 def words(
-    number: float | str | Decimal | Fraction,
+    number: float | str | _Decimal | _Fraction,
     *,
     positive: str = '',
     negative: str = 'منفی ',
@@ -124,9 +123,9 @@ def words(
 
 
 @words.register(str)
-@words.register(Decimal)
+@words.register(_Decimal)
 def _(
-    number: str | Decimal,
+    number: str | _Decimal,
     *,
     positive: str = '',
     negative: str = 'منفی ',
@@ -180,10 +179,9 @@ def _(
     )
 
 
-# noinspection PyUnusedLocal
-@words.register(Fraction)
+@words.register(_Fraction)
 def _(
-    number: Fraction,
+    number: _Fraction,
     *,
     positive: str = '',
     negative: str = 'منفی ',
@@ -214,7 +212,6 @@ def _(
     )
 
 
-# noinspection PyUnusedLocal
 @words.register(int)
 def _(
     number: int,
@@ -234,7 +231,6 @@ def _(
     return positive + _natural_words(str(number))
 
 
-# noinspection PyUnusedLocal
 @words.register(float)
 def _(
     number: float,
@@ -331,7 +327,7 @@ def _natural_words(str_num: str) -> str:
 
 
 def ordinal_words(
-    number: float | str | Decimal | Fraction,
+    number: float | str | _Decimal | _Fraction,
     *,
     positive: str = '',
     negative: str = 'منفی ',

@@ -183,6 +183,7 @@ def test_decimal_float_rejected() -> None:
 
 def test_unsupported_input_type() -> None:
     with raises(TypeError):
+        # pyrefly: ignore[bad-argument-type]
         words([])
 
 
